@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyrock Calc</title>
+  <meta name="description" content="Flyrock Calc: stemmed hole flyrock prediction, collar and face range, maximum height, safe distance and probability of exceeding.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='0' y='0' width='16' height='5' fill='%234d8088'/%3E%3Crect x='0' y='5' width='16' height='3' fill='%237fd3f5'/%3E%3Crect x='0' y='8' width='16' height='8' fill='%23f5a31a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="window" id="window">
+    <header class="titlebar">
+      <span class="title">Flyrock Calc</span>
+      <div class="wc" aria-hidden="true">
+        <span><svg viewBox="0 0 10 10"><path d="M0 5h10"/></svg></span>
+        <span><svg viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9"/></svg></span>
+        <span class="close"><svg viewBox="0 0 10 10"><path d="M0 0L10 10M10 0L0 10"/></svg></span>
+      </div>
+    </header>
+
+    <aside class="bar" id="bar" aria-label="Hole and charge diagram">
+      <div class="seg stem" id="segStem"><span class="lbl" id="lblStem"></span></div>
+      <div class="seg air" id="segAir"></div>
+      <div class="seg charge" id="segCharge"><span class="lbl" id="lblCharge"></span></div>
+      <div class="seg gap" id="segGap"></div>
+      <div class="handle" id="hStem" role="slider" tabindex="0" aria-label="Stemming height" aria-orientation="vertical"></div>
+      <div class="handle" id="hAir" role="slider" tabindex="0" aria-label="Air section height" aria-orientation="vertical"></div>
+    </aside>
+
+    <section class="col col-left" id="colLeft"></section>
+    <section class="col col-right" id="colRight"></section>
+
+    <div class="msgs" id="msgs" role="alert"></div>
+
+    <button type="button" class="btn" id="btnRule">Create Charge Rule From Settings</button>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "flyrock-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flyrock Calc: stemmed hole flyrock prediction (static web app).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/calc.test.mjs",
+    "start": "python -m http.server 8080"
+  },
+  "license": "UNLICENSED"
+}
