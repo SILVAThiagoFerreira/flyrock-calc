@@ -147,6 +147,7 @@ function buildRow(spec) {
     cb.checked = flags.hasAir;
     cb.addEventListener('change', () => {
       flags.hasAir = cb.checked;
+      autoFillCharge();
       recalc();
     });
     return h('div', { class: 'row check' },
@@ -175,6 +176,7 @@ function buildRow(spec) {
     input.value = state[key].raw;
     input.addEventListener('input', () => {
       state[key].raw = input.value;
+      if (AUTO_KEYS.includes(key)) autoFillCharge();
       recalc();
     });
     els[key] = { input };
@@ -371,10 +373,29 @@ function drawHole(si) {
   $('lblCharge').hidden = !(c > 0.06);
 }
 
+// Campos que mudam a carga: ao alterar, a carga ocupa o restante do furo (Length − Stemming − Air)
+// e o peso passa a ser densidade × volume da carga.
+const AUTO_KEYS = ['length', 'stemming', 'air'];
+
+function autoFillCharge() {
+  const L = readSI('length');
+  const T = readSI('stemming');
+  const A = flags.hasAir ? readSI('air') : 0;
+  if (![L, T, A].every(Number.isFinite)) return;
+  const C = L - T - A;
+  if (!(C > 0)) return;
+  setSI('chargeLength', C);
+  const d = readSI('diameter');
+  const rho = readSI('density');
+  if (Number.isFinite(d) && d > 0 && Number.isFinite(rho) && rho > 0) {
+    setSI('chargeMass', rho * Math.PI * Math.pow(d / 2, 2) * C);
+  }
+}
+
 function moveHandle(e, which) {
   const si = collectSI();
   const L = si.length;
-  if (!(L > 0) || !Number.isFinite(si.stemming) || !Number.isFinite(si.chargeLength)) return;
+  if (!(L > 0) || !Number.isFinite(si.stemming)) return;
   const bar = $('bar');
   const r = bar.getBoundingClientRect();
   const frac = mobileQuery.matches
@@ -382,12 +403,12 @@ function moveHandle(e, which) {
     : (e.clientY - r.top) / r.height;
   const m = clamp(frac, 0, 1) * L;
   const A = si.hasAir && Number.isFinite(si.air) ? si.air : 0;
-  const C = si.chargeLength;
   if (which === 'stem') {
-    setSI('stemming', clamp(m, 0, Math.max(0, L - A - C)));
+    setSI('stemming', clamp(m, 0, Math.max(0, L - A)));
   } else {
-    setSI('air', clamp(m - si.stemming, 0, Math.max(0, L - si.stemming - C)));
+    setSI('air', clamp(m - si.stemming, 0, Math.max(0, L - si.stemming)));
   }
+  autoFillCharge();
   recalc();
 }
 
@@ -417,6 +438,7 @@ function wireHandles() {
       } else {
         setSI('air', Math.max(0, si.air + dir * step));
       }
+      autoFillCharge();
       recalc();
     });
   }

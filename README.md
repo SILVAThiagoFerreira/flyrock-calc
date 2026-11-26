@@ -42,6 +42,7 @@ Os testes cobrem o cálculo (incluindo o exemplo da tela de referência), a vali
 - Vírgula ou ponto decimal aceitos.
 - Diagrama do furo à esquerda: as alças de *stemming* e *air* podem ser arrastadas (ou ajustadas com as setas do teclado).
 - Checkbox *Charge Has Air Section*.
+- Ao mudar *Length*, *Stemming* ou *Air* (digitando ou arrastando as alças), a carga ocupa o restante do furo (`Length − Stemming − Air`) e o *Charge Wt.* passa a ser densidade × volume da carga. Editar *Charge Length* ou *Charge Wt.* manualmente desativa esse ajuste automático.
 - ▾ ao lado de *Density* com presets de explosivos (`config.js`).
 - Faixa **Compliant** / **Not Compliant** comparando a distância segura mínima com o *Clearance*.
 - **Create Charge Rule From Settings** baixa um `.json` com entradas e saídas, com data e hora no nome do arquivo.
