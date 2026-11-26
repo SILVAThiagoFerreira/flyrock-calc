@@ -47,8 +47,8 @@ export const CONFIG = {
     collarCoefficient: 260, // Lmax(ft) = 260 · d(in)^(2/3)
     metresPerFoot: 0.3048,
     collarCalibration: 0.9684, // ajuste de calibração ao exemplo de referência
-    heightRatio: 0.655, // altura máxima / alcance de colar
-    probabilityScale: 0.2257, // escala da cauda de probabilidade
+    heightRatio: 0.6565, // altura máxima / alcance de colar (ajustado às duas telas de referência)
+    probabilityScale: 0.2177, // escala da cauda de probabilidade (ajustado às duas telas de referência)
     chargeMassTolerance: 0.05, // aviso se peso informado diferir da densidade × volume > 5%
   },
 };

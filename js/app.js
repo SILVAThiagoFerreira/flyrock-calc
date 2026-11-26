@@ -369,6 +369,8 @@ function drawHole(si) {
   $('hAir').hidden = !si.hasAir;
   $('lblStem').textContent = ok ? `${T.toFixed(T % 1 ? 1 : 0)} m` : '';
   $('lblCharge').textContent = ok ? `${C.toFixed(C % 1 ? 1 : 0)} m` : '';
+  $('lblAir').textContent = ok && si.hasAir ? `${A.toFixed(A % 1 ? 1 : 0)} m` : '';
+  $('lblAir').hidden = !(si.hasAir && a > 0.06);
   $('lblStem').hidden = !(t > 0.06);
   $('lblCharge').hidden = !(c > 0.06);
 }
@@ -384,11 +386,16 @@ function autoFillCharge() {
   if (![L, T, A].every(Number.isFinite)) return;
   const C = L - T - A;
   if (!(C > 0)) return;
+  const before = parseNum(state.chargeLength.raw) * factor('length', state.chargeLength.unit);
   setSI('chargeLength', C);
+  if (Math.abs(before - C) < 1e-9) return; // carga não mudou: mantém o peso digitado
   const d = readSI('diameter');
   const rho = readSI('density');
   if (Number.isFinite(d) && d > 0 && Number.isFinite(rho) && rho > 0) {
-    setSI('chargeMass', rho * Math.PI * Math.pow(d / 2, 2) * C);
+    const kg = rho * Math.PI * Math.pow(d / 2, 2) * C;
+    const f = factor('mass', state.chargeMass.unit);
+    state.chargeMass.raw = String(Number((kg / f).toFixed(1)));
+    els.chargeMass.input.value = state.chargeMass.raw;
   }
 }
 
